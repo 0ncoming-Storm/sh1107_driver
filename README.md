@@ -1,4 +1,4 @@
-# sh1107
+# sh1107_driver
 
 Hardware-agnostic, SPARK-proved driver for the SH1107 128x64 1-bit OLED
 controller (for example the Adafruit 128x64 OLED FeatherWing).
@@ -39,16 +39,16 @@ locally:
 
 ```toml
 [[depends-on]]
-sh1107 = "~0.1.0"
+sh1107_driver = "~0.1.0"
 
 [[pins]]
-sh1107 = { path = "../sh1107" }
+sh1107_driver = { path = "../sh1107_driver" }
 ```
 
 Or add it from the Alire index once published:
 
 ```sh
-alr with sh1107
+alr with sh1107_driver
 ```
 
 ## Usage example
@@ -150,12 +150,12 @@ Porting checklist:
    hardware remap commands for flipping; use `Set_Flip` and `Flush`.
 
 An RP2040 HAL implementation is available in the companion crate
-`sh1107_rp2040`.
+`rp2040_i2c1_bus`.
 
 ## Build and proof
 
 ```sh
-cd sh1107
+cd sh1107_driver
 alr build
 gnatprove -P sh1107.gpr -j1
 ```
