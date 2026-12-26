@@ -150,7 +150,7 @@ Porting checklist:
    hardware remap commands for flipping; use `Set_Flip` and `Flush`.
 
 An RP2040 HAL implementation is available in the companion crate
-`rp2040_i2c1_bus`.
+[rp2040_i2c1_bus](https://github.com/0ncoming-Storm/rp2040_i2c1_bus).
 
 ## Build and proof
 
@@ -176,6 +176,17 @@ install it with `alr install gnatprove` or add `$HOME/.alire/bin` to `PATH`.
 The optional stronger `Flush` postcondition for a partial mid-flush failure was
 not added; the current postcondition already covers failure visibility through
 the page dirty flags.
+
+## Related crates
+
+- [rp2040_i2c1_bus](https://github.com/0ncoming-Storm/rp2040_i2c1_bus)
+  — RP2040 I2C1 adapter implementing `I2C_Writer` (shared with the
+  DS3231 RTC on the same bus).
+- [gfx_1bit](https://github.com/0ncoming-Storm/gfx_1bit) —
+  SPARK-proved 1-bit drawing primitives. Instantiate `Gfx_1bit`
+  (128x64) with a `Set_Pixel` that forwards to
+  `SH1107_Driver.Set_Pixel`, draw a full screen, then `Flush` once
+  (see the reusable-UI example in the gfx_1bit README).
 
 ## License
 
